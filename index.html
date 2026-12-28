@@ -28,8 +28,9 @@ svg{display:block;max-width:100%}
 main{padding-bottom:104px;min-height:100%}
 .w{max-width:1040px;margin:0 auto;padding:0 max(16px,3vw)}
 nav{position:fixed;inset:auto 0 0 0;background:var(--ink);z-index:5}
-nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 nav button{background:none;border:0;color:#fff;padding:9px 2px 10px;font-weight:800;font-size:15px;display:grid;justify-items:center;gap:2px}
+nav button[aria-current=page] svg [stroke="#fff"]{stroke:var(--ink)}
 nav svg{width:32px;height:32px}
 nav button[aria-current=page]{background:var(--och);color:var(--ink)}
 .btn{background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 20px;font-weight:800;min-height:52px}
@@ -64,6 +65,15 @@ nav button[aria-current=page]{background:var(--och);color:var(--ink)}
 .day span{padding:10px 14px 13px;display:block;font-weight:700;line-height:1.25}
 .day b{display:block;font:800 21px/1.1 'Baloo 2',sans-serif;color:var(--c)}
 .seal{position:absolute;right:8px;top:8px;width:76px;height:76px;transform:rotate(-12deg)}
+.warn{border:3px solid var(--ink);border-radius:16px;background:var(--och);padding:12px 16px;margin-bottom:18px}
+.drv{border-top:3px solid var(--ink);padding:18px 0 20px}
+.drv h3{color:var(--c)}.drv h3 i{font-style:normal;background:var(--c);color:#fff;border-radius:10px;padding:3px 10px;margin-right:10px;display:inline-block}
+.drv>p{margin:6px 0 10px}
+.leg{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;margin-top:10px}
+.leg>div{min-width:0;flex:1}.leg b{display:block}.leg span,.leg label{display:block;font-size:16px;line-height:1.35}
+.leg a{flex:none;text-decoration:none;display:grid;place-content:center}.leg a.off{opacity:.45}
+.leg input{width:100%;margin-top:6px;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:#fff}
+@media(max-width:560px){.leg{flex-direction:column;align-items:stretch}nav button{font-size:13px}}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .game{border:3px solid var(--ink);border-radius:20px;background:var(--c);color:#fff;padding:16px;text-align:left;display:grid;gap:8px;align-content:start}
 .game svg{width:76px;height:76px;background:#fff;border-radius:16px;padding:6px;border:3px solid var(--ink)}
@@ -232,6 +242,7 @@ const I={
 'casa':`<path d="M6 30L30 8L54 30" fill="${RED}" ${S}/><rect x="13" y="29" width="34" height="24" fill="#f3e3c4" ${S}/><rect x="25" y="38" width="10" height="15" fill="${CHO}"/>`,
 'dau':`<rect x="9" y="9" width="42" height="42" rx="9" fill="#fff" ${S}/><circle cx="20" cy="20" r="4.5"/><circle cx="40" cy="20" r="4.5"/><circle cx="30" cy="30" r="4.5"/><circle cx="20" cy="40" r="4.5"/><circle cx="40" cy="40" r="4.5"/>`,
 'medalla':`<path d="M18 4L30 26L42 4" fill="none" stroke="${RED}" stroke-width="8"/><circle cx="30" cy="38" r="17" fill="${OCH}" ${S}/><path d="M30 28L33 35L40 35.500L35 40L36.500 47L30 43L23.500 47L25 40L20 35.500L27 35Z" fill="#fff" ${S}/>`};
+I.volant=`<circle cx="30" cy="30" r="21" fill="none" stroke="#fff" stroke-width="7"/><path d="M10 27H50M30 32V50" stroke="#fff" stroke-width="7"/><circle cx="30" cy="30" r="7" fill="${OCH}"/>`;
 const icon=n=>`<svg viewBox="0 0 60 60" aria-hidden="true">${I[n]}</svg>`;
 const tick='<svg viewBox="0 0 24 24"><path d="M4 13L10 19L21 5" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SEAL=['campanar','voltor','avió','espasa','muntanya amb neu','molí de vent','cascada','casa'];
@@ -393,10 +404,27 @@ J.raim=()=>{app.innerHTML=ghead('raim')+`<div class="box night pad"><svg viewBox
 J.parlats=()=>{app.innerHTML=ghead('parlats')+`<div class="cards">${[['Veig, veig','Un diu “Veig, veig una cosa que comença per…” i els altres l’han d’endevinar.'],['Matrícules matemàtiques','Suma els números de la matrícula del cotxe del davant. Qui ho diu primer guanya un punt.'],['Ciutats encadenades','Digues una ciutat que comenci per l’última lletra de l’anterior: Toledo, Osca, Alcalá…'],['Les 20 preguntes','Pensa un animal o un personatge. Els altres només poden fer preguntes de sí o no.'],['El comptador de túnels','Cadascú aposta quants túnels passarem avui. Qui s’hi acosta més tria la música.'],['Una història a tres veus','Cadascú diu una frase i el següent continua. Hi ha de sortir una autocaravana, un voltor i una espasa!']].map(c=>`<div class="box pad"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>`+back};
 V.carta=()=>{const k=me();app.innerHTML=head('Carta als Reis','Tornem just a temps! Pots escriure-la a poc a poc cada dia.','#7a3f91')+`<div class="w body" style="--c:#7a3f91"><div class="box pad" style="background:#fffaf0"><svg viewBox="0 0 300 60" style="max-width:340px;margin:0 auto 10px;width:100%" aria-hidden="true">${crown(80,46,OCH)}${crown(150,46,'#e7e7ef')}${crown(220,46,OCH)}</svg><label for="cta"><h3 style="margin-bottom:10px">Estimats Reis d’Orient,</h3></label><textarea id="cta" style="min-height:230px" placeholder="Aquest any m’he portat…">${esc(k.txt.carta||'')}</textarea><p style="margin-top:12px"><b>Signat:</b> ${esc(k.name)||'escriu el teu nom a l’inici'}</p></div><section class="sec"><h3 class="cap">Un dibuix per als Reis</h3>${padHTML('cv','Full per dibuixar')}</section></div>`;
  $('#cta').oninput=e=>{k.txt.carta=e.target.value;save()};pad('cv','carta')};
+/* ---- driving: Google Maps links, one per leg ---- */
+const DRIVE=[
+ [['Àrea de Zaragoza','41.68329,-0.89025','Per dormir. Carrer Poeta Luciano Gracia. Màxim 8 m de llarg.','P']],
+ [['Pàrquing de Pelegrina','41.0140,-2.6287','Unes 2 h 15. Al poble no s’hi pot entrar amb vehicle. Hi ha places amb pendent.','A'],['Àrea de Pinto','40.2386,-3.6908','Unes 2 h. Per dormir. Carrer Pablo Picasso, 8B.','P']],
+ [['Pàrquing de Parque Warner','40.2341,-3.5949','Pàrquing de pagament. No s’hi pot dormir.','A'],['Tornada a l’àrea de Pinto','40.2386,-3.6908','Per dormir.','P']],
+ [['Aparcament de Safont, Toledo','Aparcamiento Safont, Toledo','Sense límit d’alçada. Les escales mecàniques pugen al centre.','A'],['Route 42 Camper Park, Yuncler','40.048568,-3.906518','Uns 25 minuts. Per dormir. Camino Lominchar, al costat de l’A-42.','P']],
+ [['Pàrquing de les Barrancas de Burujón','39.8755,-4.3013','Uns 40 minuts. L’entrada és a tocar de la CM-4000.','A'],['Camping Internacional Aranjuez','40.0417,-3.5991','Aproximadament 1 h. Per dormir.','P']],
+ [['Toledo, aparcament de Safont','Aparcamiento Safont, Toledo','Només si voleu acabar de veure Toledo.','?'],['Àrea d’Alcalá de Henares','40.495865,-3.386014','Per dormir. Avinguda de Daganzo, 21. Alçada màxima: 3,3 m.','P']],
+ [['Monasterio de Piedra','Monasterio de Piedra, Nuévalos','Unes 2 h 15.','A'],['Àrea de Calatayud','41.3505,-1.6464','Mitja hora. Per dormir. Paseo Ramón y Cajal. Només 6 places marcades.','P']],
+ []
+];
+const CK='dossier-toledo-casa',gps=q=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(q);
+const leg=(n,q,t)=>`<div class="leg"><div><b>${n}</b><span>${t}</span></div><a class="btn" target="_blank" rel="noopener" href="${esc(gps(q))}">Obre a Maps</a></div>`;
+V.conduir=()=>{let casa='';try{casa=localStorage.getItem(CK)||''}catch{}
+ app.innerHTML=head('Conduir','Per a qui porta el volant. Toca una parada i s’obrirà la ruta des d’on sou.',INK)+`<div class="w body"><p class="warn"><b>Compte amb l’autocaravana:</b> Google Maps no té en compte l’alçada, el pes ni la llargada. Mireu sempre els senyals.</p>${DAYS.map((d,i)=>`<section class="drv" id="c${i+1}" style="--c:${d.c}"><h3><i>Dia ${i+1}</i>${d.t}</h3><p>${d.km} km, ${d.h}</p>${DRIVE[i].map(l=>leg(l[0],l[1],l[2])).join('')}${i===7?`<div class="leg"><div><b>Casa</b><label for="casa">Escriu l’adreça o el poble. Es desa només en aquest aparell.</label><input id="casa" autocomplete="off" placeholder="On viviu?" value="${esc(casa)}"></div><a class="btn" id="acasa" target="_blank" rel="noopener">Obre a Maps</a></div>`:''}</section>`).join('')}</div>`;
+ const up=()=>{const v=$('#casa').value.trim(),a=$('#acasa');if(v)a.href=gps(v);else a.removeAttribute('href');a.classList.toggle('off',!v);try{localStorage.setItem(CK,v)}catch{}};$('#casa').oninput=up;up();
+};
 V.diploma=()=>{const k=me(),n=Object.keys(k.done).length;app.innerHTML=`<div class="w"><div class="dip"><b>Diploma oficial</b><h1 style="color:${BLUE}">Gran exploració de Toledo</h1><svg viewBox="0 0 200 110" style="width:240px" aria-hidden="true"><use href="#camper"/></svg><p>Aquest diploma és per a</p><div class="nm">${esc(k.name)||'?'}</div><p style="max-width:34em">per haver recorregut 1.465 km en autocaravana, haver caminat entre voltors i penya-segats, haver resolt les pistes de Marco Topo i haver vist una cascada per dins.</p><div class="seals">${DAYS.map((_,i)=>seal(i,k.done[i]?'':'off')).join('')}</div>${n===8?`<h2 style="color:${RED}">Missió complerta!</h2><p>De tornada a casa!</p>`:`<p><b>${n===7?'Et falta 1 segell':`Et falten ${8-n} segells`} per completar la missió.</b></p>`}</div></div>`;if(n===8)party()};
 
 /* ---- routing ---- */
-const NAV=[['inici','Inici','mapa'],['dies','Dies','autocaravana'],['jocs','Jocs','dau'],['carta','Carta','corona'],['diploma','Diploma','medalla']];
+const NAV=[['inici','Inici','mapa'],['dies','Dies','autocaravana'],['conduir','Conduir','volant'],['jocs','Jocs','dau'],['carta','Carta','corona'],['diploma','Diploma','medalla']];
 $('#nav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}">${icon(n[2])}${n[1]}</button>`).join('');
 function route(keep){const h=location.hash.slice(1)||'inici',y=scrollY;undoFx.forEach(f=>f());undoFx=[];
  const d=/^dia-([1-8])$/.exec(h),g=/^joc-(\w+)$/.exec(h);let tab=h;
